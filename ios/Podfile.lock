@@ -1,0 +1,22 @@
+PODS:
+  - Flutter (1.0.0)
+  - flutter_llama (1.0.0):
+    - Flutter
+
+DEPENDENCIES:
+  - Flutter (from `Flutter`)
+  - flutter_llama (from `.symlinks/plugins/flutter_llama/ios`)
+
+EXTERNAL SOURCES:
+  Flutter:
+    :path: Flutter
+  flutter_llama:
+    :path: ".symlinks/plugins/flutter_llama/ios"
+
+SPEC CHECKSUMS:
+  Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
+  flutter_llama: 196649436f037db74b8e970af073fe7f241f7449
+
+PODFILE CHECKSUM: 3dfca1fe9dedcbc3fb6e08415abeb06451638c70
+
+COCOAPODS: 1.17.0

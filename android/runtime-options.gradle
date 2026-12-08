@@ -1,0 +1,19 @@
+subprojects { project ->
+    project.pluginManager.withPlugin('com.android.library') {
+        if (project.name == 'whisper_cpp_flutter_plus') {
+            // Whisper and llama.cpp use separate ggml revisions. Keep Whisper's
+            // copy static so Android loads each engine with its own implementation.
+            project.android.defaultConfig.externalNativeBuild.cmake.arguments(
+                '-DBUILD_SHARED_LIBS=OFF',
+                '-DGGML_BACKEND_DL=OFF',
+                '-DCMAKE_POSITION_INDEPENDENT_CODE=ON',
+                '-DCMAKE_SHARED_LINKER_FLAGS=-Wl,--exclude-libs,ALL',
+            )
+        }
+        if (project.name == 'flutter_llama') {
+            project.android.defaultConfig.externalNativeBuild.cmake.arguments(
+                '-DFLUTTER_LLAMA_ANDROID_VULKAN=OFF',
+            )
+        }
+    }
+}
